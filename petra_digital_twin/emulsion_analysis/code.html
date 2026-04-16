@@ -1,0 +1,356 @@
+<html><head>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="dark bg-surface-container-lowest text-on-surface font-body selection:bg-primary/30 min-h-screen">```html
+<meta charset="utf-8"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@300;400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-surface": "#dfe2ef",
+                "surface-bright": "#353943",
+                "surface-container-lowest": "#0a0e17",
+                "error-container": "#93000a",
+                "inverse-primary": "#005ac2",
+                "on-tertiary-fixed-variant": "#633f00",
+                "secondary-fixed-dim": "#4cd6fb",
+                "background": "#0f131c",
+                "primary-fixed": "#d8e2ff",
+                "on-tertiary": "#452b00",
+                "surface-dim": "#0f131c",
+                "surface-container": "#1c1f29",
+                "inverse-on-surface": "#2c303a",
+                "surface": "#0f131c",
+                "inverse-surface": "#dfe2ef",
+                "on-primary-container": "#00285d",
+                "on-error-container": "#ffdad6",
+                "on-secondary-container": "#003f4e",
+                "on-secondary": "#003642",
+                "surface-container-low": "#181b25",
+                "on-secondary-fixed": "#001f27",
+                "on-secondary-fixed-variant": "#004e5f",
+                "on-primary": "#002e6a",
+                "tertiary-container": "#c68200",
+                "tertiary": "#ffb955",
+                "on-tertiary-container": "#3c2500",
+                "surface-tint": "#adc6ff",
+                "on-error": "#690005",
+                "primary-fixed-dim": "#adc6ff",
+                "surface-container-highest": "#31353f",
+                "outline": "#8c909f",
+                "secondary-fixed": "#b3ebff",
+                "surface-variant": "#31353f",
+                "on-primary-fixed": "#001a42",
+                "tertiary-fixed": "#ffddb4",
+                "secondary-container": "#00b2d6",
+                "tertiary-fixed-dim": "#ffb955",
+                "secondary": "#4cd6fb",
+                "primary": "#adc6ff",
+                "on-background": "#dfe2ef",
+                "error": "#ffb4ab",
+                "on-primary-fixed-variant": "#004395",
+                "on-surface-variant": "#c2c6d6",
+                "primary-container": "#4d8eff",
+                "outline-variant": "#424754",
+                "surface-container-high": "#262a34",
+                "on-tertiary-fixed": "#291800"
+        },
+        "borderRadius": {
+                "DEFAULT": "0",
+                "lg": "0",
+                "xl": "0",
+                "full": "9999px"
+        },
+        "fontFamily": {
+                "headline": ["Space Grotesk"],
+                "body": ["Inter"],
+                "label": ["Inter"],
+                "mono": ["JetBrains Mono"]
+        }
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .glass-panel {
+    background: rgba(28, 31, 41, 0.7);
+    backdrop-filter: blur(12px);
+  }
+  .oil-gradient {
+    background: linear-gradient(to bottom, #2C1810, #8B6914);
+  }
+  .droplet-film {
+    border: 1px solid #F5A623;
+    box-shadow: 0 0 4px rgba(245, 166, 35, 0.4);
+  }
+  input[type='range'] {
+    -webkit-appearance: none;
+    background: #1c1f29;
+    height: 4px;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 2px;
+    height: 16px;
+    background: #adc6ff;
+    cursor: pointer;
+  }
+</style>
+<!-- TopNavBar Implementation -->
+<header class="fixed top-0 z-50 flex justify-between items-center w-full px-6 py-4 bg-[#111827] border-b border-white/10">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-white font-headline">PETRA</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium font-body text-gray-400 hover:text-white transition-colors" href="#">Crude Characterization</a>
+<a class="text-sm font-medium font-body text-gray-400 hover:text-white transition-colors" href="#">IFT Prediction</a>
+<a class="text-sm font-medium font-body text-white border-b-2 border-blue-500 pb-1" href="#">Emulsion Analysis</a>
+<a class="text-sm font-medium font-body text-gray-400 hover:text-white transition-colors" href="#">Separation Forecast</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 transition-colors cursor-pointer" data-icon="settings">settings</span>
+<div class="w-8 h-8 bg-surface-container-high flex items-center justify-center border border-outline-variant">
+<img alt="User Scientist Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional scientist in a high-tech laboratory setting with soft blue ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnHUXygB1kKYqXWhIxEIMCLlyqgAZr1UTNHqInXxuN0EC5i1CSHphJ9Iig_E1J0nI4pFRqOwIIab07xpjIRrkPlo4nyMZn9ftYdouUHJVHdHjEf1ultEkkpmThUBKxzDXRnFUtvzSPpFU2keUy8VU1xyvEN0hzKR8f0hzxQvDsfDnGAkXA3Df36p3uKWn2p--hKf67cxEIo04FMqsR3wKFeqyg2LeMS68IPLV6fysTAfjYjL2uyguFXjxmPgTYy0nc5ZjtWY8inFru"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Implementation (Suppressed for focused Analysis Screen as per "Task-Focused" rule if necessary, but included for system consistency) -->
+<aside class="fixed left-0 top-0 h-full w-64 flex flex-col border-r border-white/5 bg-[#0A0E17] pt-20 pb-6 hidden lg:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="analytics">analytics</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-white font-headline tracking-tight">PETRA v1.0</h2>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-mono">Synthetic Observer</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<div class="flex items-center gap-3 px-2 py-3 text-gray-500 hover:bg-white/5 hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="text-xs font-mono">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-2 py-3 text-blue-400 bg-white/5 border-l-4 border-blue-500 transition-transform translate-x-1 cursor-default">
+<span class="material-symbols-outlined text-xl" data-icon="biotech">biotech</span>
+<span class="text-xs font-mono">Emulsion Analysis</span>
+</div>
+<div class="flex items-center gap-3 px-2 py-3 text-gray-500 hover:bg-white/5 hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl" data-icon="sensors">sensors</span>
+<span class="text-xs font-mono">Live Sensors</span>
+</div>
+<div class="flex items-center gap-3 px-2 py-3 text-gray-500 hover:bg-white/5 hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl" data-icon="history">history</span>
+<span class="text-xs font-mono">Historical Data</span>
+</div>
+<div class="flex items-center gap-3 px-2 py-3 text-gray-500 hover:bg-white/5 hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-xs font-mono">Model Config</span>
+</div>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-headline font-bold text-sm tracking-tight mb-4 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+        New Analysis
+      </button>
+<div class="space-y-1">
+<div class="flex items-center gap-3 px-2 py-2 text-gray-500 hover:text-white cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+<span class="text-[10px] font-mono">Support</span>
+</div>
+<div class="flex items-center gap-3 px-2 py-2 text-gray-500 hover:text-white cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+<span class="text-[10px] font-mono">Logs</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:pl-64 pt-20 min-h-screen">
+<div class="p-6 h-[calc(100vh-80px)] grid grid-cols-12 grid-rows-6 gap-6">
+<!-- Left: EMULSION STATE VISUALIZATION -->
+<section class="col-span-12 md:col-span-6 row-span-6 bg-surface-container-low p-8 relative overflow-hidden flex flex-col">
+<div class="flex justify-between items-start mb-8 z-10">
+<div>
+<h3 class="text-[10px] font-mono text-secondary mb-1">MODULE_027</h3>
+<h2 class="text-2xl font-bold font-headline tracking-tight text-white uppercase">Emulsion State</h2>
+</div>
+<div class="text-right">
+<div class="font-mono text-tertiary text-xs">DYNAMIC_VISUALIZATION_ACTIVE</div>
+<div class="font-mono text-on-surface-variant text-[10px]">SAMPLING_RATE: 2.4 Hz</div>
+</div>
+</div>
+<!-- Graduated Cylinder Visualization -->
+<div class="flex-1 flex justify-center items-end pb-12 relative">
+<!-- The Cylinder Shell -->
+<div class="w-48 h-full border-x border-b border-white/20 relative glass-panel">
+<!-- Measurement Ticks -->
+<div class="absolute left-0 top-0 h-full w-full flex flex-col justify-between py-2 pointer-events-none">
+<div class="w-4 h-[1px] bg-white/40"></div><div class="w-2 h-[1px] bg-white/20"></div><div class="w-4 h-[1px] bg-white/40"></div><div class="w-2 h-[1px] bg-white/20"></div>
+<div class="w-4 h-[1px] bg-white/40"></div><div class="w-2 h-[1px] bg-white/20"></div><div class="w-4 h-[1px] bg-white/40"></div><div class="w-2 h-[1px] bg-white/20"></div>
+<div class="w-4 h-[1px] bg-white/40"></div><div class="w-2 h-[1px] bg-white/20"></div><div class="w-4 h-[1px] bg-white/40"></div><div class="w-2 h-[1px] bg-white/20"></div>
+<div class="w-4 h-[1px] bg-white/40"></div><div class="w-2 h-[1px] bg-white/20"></div><div class="w-4 h-[1px] bg-white/40"></div><div class="w-2 h-[1px] bg-white/20"></div>
+</div>
+<div class="absolute right-0 top-0 h-full w-full flex flex-col justify-between items-end py-2 pointer-events-none pr-2">
+<span class="font-mono text-[8px] text-white/40">100ml</span>
+<span class="font-mono text-[8px] text-white/40">75ml</span>
+<span class="font-mono text-[8px] text-white/40">50ml</span>
+<span class="font-mono text-[8px] text-white/40">25ml</span>
+<span class="font-mono text-[8px] text-white/40">0ml</span>
+</div>
+<!-- Fluid Phase -->
+<div class="absolute inset-x-0 bottom-0 top-[20%] oil-gradient overflow-hidden">
+<!-- Log-normal Droplets Simulation -->
+<div class="absolute w-8 h-8 rounded-full bg-secondary/80 droplet-film top-10 left-12"></div>
+<div class="absolute w-12 h-12 rounded-full bg-secondary/80 droplet-film top-32 left-4"></div>
+<div class="absolute w-6 h-6 rounded-full bg-secondary/80 droplet-film top-48 right-10"></div>
+<div class="absolute w-16 h-16 rounded-full bg-secondary/80 droplet-film bottom-20 left-10"></div>
+<div class="absolute w-4 h-4 rounded-full bg-secondary/80 droplet-film top-60 left-24"></div>
+<div class="absolute w-10 h-10 rounded-full bg-secondary/80 droplet-film bottom-40 right-4"></div>
+<div class="absolute w-5 h-5 rounded-full bg-secondary/80 droplet-film top-20 right-20"></div>
+<div class="absolute w-7 h-7 rounded-full bg-secondary/80 droplet-film bottom-10 right-24"></div>
+<div class="absolute w-14 h-14 rounded-full bg-secondary/80 droplet-film top-72 right-12"></div>
+<div class="absolute w-4 h-4 rounded-full bg-secondary/80 droplet-film middle-0 left-2"></div>
+</div>
+</div>
+</div>
+<div class="z-10 mt-auto border-t border-white/5 pt-4 flex justify-between">
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 oil-gradient"></div>
+<span class="font-mono text-[10px] text-on-surface-variant">OIL_CONTINUOUS</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-secondary"></div>
+<span class="font-mono text-[10px] text-on-surface-variant">WATER_DISPERSED</span>
+</div>
+</div>
+<div class="font-mono text-[10px] text-on-surface-variant">LOG_NORMAL_DIST_ACTIVE</div>
+</div>
+</section>
+<!-- Right Top: EMULSION PROPERTIES -->
+<section class="col-span-12 md:col-span-6 row-span-3 bg-surface-container-low p-8 flex flex-col">
+<h3 class="text-[10px] font-mono text-primary mb-1">PROPERTIES_ENGINE</h3>
+<h2 class="text-2xl font-bold font-headline tracking-tight text-white mb-8 uppercase">Analysis Metrics</h2>
+<div class="grid grid-cols-2 gap-x-12 gap-y-6 flex-1">
+<div class="space-y-1">
+<label class="text-[10px] font-mono text-on-surface-variant uppercase">Interfacial Tension (IFT)</label>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-mono text-white">4.24</span>
+<span class="text-xs font-mono text-on-surface-variant">mN/m</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-mono text-on-surface-variant uppercase">Film Rigidity</label>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-mono text-error">LOW</span>
+<span class="material-symbols-outlined text-error text-sm" data-icon="warning">warning</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-mono text-on-surface-variant uppercase">Emulsion Type</label>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-mono text-white">W/O</span>
+<span class="text-xs font-mono text-on-surface-variant">Water-in-Oil</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-mono text-on-surface-variant uppercase">Sauter Mean Diameter</label>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-mono text-white">22</span>
+<span class="text-xs font-mono text-on-surface-variant">μm</span>
+</div>
+</div>
+<div class="col-span-2 pt-4 border-t border-white/5">
+<div class="flex justify-between items-center mb-4">
+<label class="text-[10px] font-mono text-on-surface-variant uppercase">Water Cut Content</label>
+<span class="font-mono text-primary font-bold">16.67%</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="16.67"/>
+<div class="flex justify-between mt-2">
+<span class="text-[8px] font-mono text-on-surface-variant">0%</span>
+<span class="text-[8px] font-mono text-on-surface-variant">100%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Right: CRUDE OIL COMPARISON -->
+<section class="col-span-12 md:col-span-6 row-span-3 bg-surface-container-low p-8 flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-[10px] font-mono text-tertiary mb-1">COMPARATIVE_MODEL</h3>
+<h2 class="text-2xl font-bold font-headline tracking-tight text-white uppercase">Reference Comparison</h2>
+</div>
+<span class="material-symbols-outlined text-white/20" data-icon="bar_chart">bar_chart</span>
+</div>
+<div class="flex-1 flex flex-col justify-between py-2">
+<!-- Chart Row Current -->
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-mono uppercase">
+<span class="text-primary font-bold">Current Sample (In Situ)</span>
+<span class="text-white">4.24</span>
+</div>
+<div class="h-4 w-full bg-surface-container-lowest">
+<div class="h-full bg-primary-container" style="width: 42%;"></div>
+</div>
+</div>
+<!-- Training Samples -->
+<div class="space-y-4 pt-4 border-t border-white/5">
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-on-surface-variant">
+<span>Training Sample A</span>
+<span>8.12</span>
+</div>
+<div class="h-2 w-full bg-surface-container-lowest">
+<div class="h-full bg-surface-variant" style="width: 81%;"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-on-surface-variant">
+<span>Training Sample B</span>
+<span>5.45</span>
+</div>
+<div class="h-2 w-full bg-surface-container-lowest">
+<div class="h-full bg-surface-variant" style="width: 54%;"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-on-surface-variant">
+<span>Training Sample D</span>
+<span>3.90</span>
+</div>
+<div class="h-2 w-full bg-surface-container-lowest">
+<div class="h-full bg-surface-variant" style="width: 39%;"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-on-surface-variant">
+<span>Training Sample E</span>
+<span>6.78</span>
+</div>
+<div class="h-2 w-full bg-surface-container-lowest">
+<div class="h-full bg-surface-variant" style="width: 67%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 flex justify-end gap-4">
+<button class="px-4 py-2 bg-surface-container-high text-on-surface font-mono text-[10px] hover:bg-surface-bright transition-colors">EXPORT_CSV</button>
+<button class="px-4 py-2 border border-outline-variant text-on-surface font-mono text-[10px] hover:bg-white/5 transition-colors">DETAILS</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Overlay Decoration (System Status Line) -->
+<div class="fixed bottom-0 left-0 w-full h-1 bg-surface-container-lowest z-50">
+<div class="h-full bg-primary-container w-1/3 shadow-[0_0_10px_rgba(77,142,255,0.5)]"></div>
+</div>
+
+```</body></html>

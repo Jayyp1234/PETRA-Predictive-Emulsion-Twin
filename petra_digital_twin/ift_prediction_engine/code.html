@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PETRA | IFT Prediction Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#dfe2ef",
+                        "surface-bright": "#353943",
+                        "surface-container-lowest": "#0a0e17",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#005ac2",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "secondary-fixed-dim": "#4cd6fb",
+                        "background": "#0f131c",
+                        "primary-fixed": "#d8e2ff",
+                        "on-tertiary": "#452b00",
+                        "surface-dim": "#0f131c",
+                        "surface-container": "#1c1f29",
+                        "inverse-on-surface": "#2c303a",
+                        "surface": "#0f131c",
+                        "inverse-surface": "#dfe2ef",
+                        "on-primary-container": "#00285d",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#003f4e",
+                        "on-secondary": "#003642",
+                        "surface-container-low": "#181b25",
+                        "on-secondary-fixed": "#001f27",
+                        "on-secondary-fixed-variant": "#004e5f",
+                        "on-primary": "#002e6a",
+                        "tertiary-container": "#c68200",
+                        "tertiary": "#ffb955",
+                        "on-tertiary-container": "#3c2500",
+                        "surface-tint": "#adc6ff",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-container-highest": "#31353f",
+                        "outline": "#8c909f",
+                        "secondary-fixed": "#b3ebff",
+                        "surface-variant": "#31353f",
+                        "on-primary-fixed": "#001a42",
+                        "tertiary-fixed": "#ffddb4",
+                        "secondary-container": "#00b2d6",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "secondary": "#4cd6fb",
+                        "primary": "#adc6ff",
+                        "on-background": "#dfe2ef",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-surface-variant": "#c2c6d6",
+                        "primary-container": "#4d8eff",
+                        "outline-variant": "#424754",
+                        "surface-container-high": "#262a34",
+                        "on-tertiary-fixed": "#291800"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0",
+                        "lg": "0",
+                        "xl": "0",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0a0e17;
+            color: #dfe2ef;
+            font-family: 'Inter', sans-serif;
+        }
+        .surface-tone-1 { background-color: #111827; }
+        .surface-tone-2 { background-color: #181b25; }
+        .surface-tone-3 { background-color: #262a34; }
+        .instrument-border { border-left: 4px solid #adc6ff; }
+        .mono-data { font-family: 'JetBrains_Mono', monospace; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 surface-tone-1 border-r border-white/5 flex flex-col z-50">
+<div class="px-6 py-8">
+<h1 class="text-lg font-black text-white font-headline">PETRA v1.0</h1>
+<p class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Synthetic Observer</p>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-white/5 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="text-xs font-mono">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-white/5 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">sensors</span>
+<span class="text-xs font-mono">Live Sensors</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-white/5 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="text-xs font-mono">Historical Data</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-400 bg-white/5 border-l-4 border-blue-500 transition-transform translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]">settings_input_component</span>
+<span class="text-xs font-mono">Model Config</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-white/5 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+<span class="text-xs font-mono">System Health</span>
+</a>
+</nav>
+<div class="p-4 border-t border-white/5">
+<button class="w-full bg-primary-container text-on-primary-container py-3 font-mono text-xs font-bold hover:brightness-110 transition-all">
+                New Analysis
+            </button>
+<div class="mt-4 flex flex-col gap-1">
+<a class="flex items-center gap-2 px-2 py-1 text-gray-500 text-[10px] font-mono hover:text-white" href="#">
+<span class="material-symbols-outlined text-sm">help</span> Support
+                </a>
+<a class="flex items-center gap-2 px-2 py-1 text-gray-500 text-[10px] font-mono hover:text-white" href="#">
+<span class="material-symbols-outlined text-sm">description</span> Logs
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-8 py-4 surface-tone-1 border-b border-white/10 shrink-0">
+<div class="flex items-center gap-12">
+<span class="text-xl font-bold tracking-tighter text-white font-headline">PETRA</span>
+<nav class="flex items-center gap-8">
+<a class="text-sm font-medium font-body text-gray-400 hover:text-white transition-colors" href="#">Crude Characterization</a>
+<a class="text-sm font-medium font-body text-white border-b-2 border-blue-500 pb-1" href="#">IFT Prediction</a>
+<a class="text-sm font-medium font-body text-gray-400 hover:text-white transition-colors" href="#">Emulsion Analysis</a>
+<a class="text-sm font-medium font-body text-gray-400 hover:text-white transition-colors" href="#">Separation Forecast</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-gray-400 cursor-pointer hover:text-white">settings</span>
+<span class="material-symbols-outlined text-gray-400 cursor-pointer hover:text-white">notifications</span>
+</div>
+<div class="w-8 h-8 bg-surface-container-highest border border-white/10 flex items-center justify-center">
+<img alt="User Scientist Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional petroleum engineer wearing laboratory gear in a high-tech dark environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDev_HZVFlD01f4z1IGqKb0uCDvzAJN8LN3TDLvLNL940Whh1JGfNFB8i6aR-7EsVZzAVf_NBsDDj6CaFdoJIMQDS-J6lFTeuGz4RETvWiWriNGQPi9TapP6xirILiWJPqjHP14m4plS4xUMcFejwXlbhLp_383HNdSyg76v_t922NMedKd3ElmFZUZ6Qnox7Sps3QThhmVzg2w9nd9P110uqXGPPqHy3t3RMZDPDkmsPhOtr9yhNLeBQMkbr18dg6kZChQS5vb4WvM"/>
+</div>
+</div>
+</header>
+<!-- Instrument Grid Content -->
+<div class="flex-1 grid grid-cols-12 gap-1 p-1 bg-white/5 overflow-hidden">
+<!-- LEFT PANEL: Primary Reading & ESI -->
+<section class="col-span-3 surface-tone-1 flex flex-col p-8 gap-12">
+<div class="space-y-2">
+<h2 class="text-xs font-mono text-blue-400 tracking-widest uppercase">Target Interfacial Tension</h2>
+<div class="flex items-baseline gap-2">
+<span class="text-6xl font-mono font-bold text-white leading-none">4.24</span>
+<span class="text-sm font-mono text-gray-500 uppercase">dynes/cm</span>
+</div>
+<div class="flex items-center gap-2 pt-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-xs font-mono text-gray-400">±0.39 (RMSE) Confidence</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="text-xs font-mono text-gray-400 mb-6 flex items-center justify-between">
+<span>EMULSION STABILITY INDEX (ESI)</span>
+<span class="text-tertiary">0.73</span>
+</h3>
+<div class="relative flex-1 flex gap-4">
+<!-- Gauge Structure -->
+<div class="w-16 h-full bg-surface-container-lowest border border-white/5 relative flex flex-col justify-between p-1">
+<div class="flex-1 relative">
+<!-- The Fill -->
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-tertiary-container to-tertiary" style="height: 73%;"></div>
+<!-- Tick Marks -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="w-full h-px bg-white/10"></div>
+<div class="w-full h-px bg-white/10"></div>
+<div class="w-full h-px bg-white/10"></div>
+<div class="w-full h-px bg-white/10"></div>
+<div class="w-full h-px bg-white/10"></div>
+</div>
+</div>
+</div>
+<!-- Labels -->
+<div class="flex flex-col justify-between py-1 font-mono text-[10px]">
+<div class="text-tertiary flex flex-col">
+<span class="font-bold">CRITICAL</span>
+<span class="opacity-60">High Stability</span>
+</div>
+<div class="text-gray-500 flex flex-col">
+<span>MODERATE</span>
+<span class="opacity-60">Meta-Stable</span>
+</div>
+<div class="text-blue-400 flex flex-col">
+<span>OPTIMAL</span>
+<span class="opacity-60">Fast Phase sep.</span>
+</div>
+</div>
+</div>
+<div class="mt-8 p-4 bg-tertiary/10 border-l-4 border-tertiary">
+<p class="text-[11px] font-medium leading-relaxed text-tertiary uppercase">
+                            Warning: High ESI (0.73) indicates resistant emulsion formation. Chemical treatment likely required for phase separation.
+                        </p>
+</div>
+</div>
+</section>
+<!-- CENTER PANEL: IFT RESPONSE SURFACE -->
+<section class="col-span-6 surface-tone-2 flex flex-col p-8 relative">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="text-xl font-headline font-bold text-white">IFT Response Surface</h2>
+<p class="text-xs font-mono text-gray-500">Interactive Model Interpolation Space</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-white/5 text-[10px] font-mono hover:bg-white/10 border border-white/10">X: TEMP</button>
+<button class="px-3 py-1 bg-white/5 text-[10px] font-mono hover:bg-white/10 border border-white/10">Y: BRINE</button>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-white/5 flex items-center justify-center relative overflow-hidden">
+<!-- Placeholder for the 3D Plot as a styled graphic -->
+<div class="w-full h-full relative p-12">
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#adc6ff 0.5px, transparent 0.5px); background-size: 20px 20px;"></div>
+<!-- Stylized Surface Representation -->
+<div class="w-full h-full relative" style="perspective: 1000px;">
+<div class="w-full h-full bg-gradient-to-br from-blue-900/40 via-purple-900/40 to-red-900/40 transform rotateX(45deg) rotateZ(-35deg) scale(0.8) relative flex items-center justify-center border border-white/20">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between">
+<div class="h-px bg-white/10 w-full"></div><div class="h-px bg-white/10 w-full"></div><div class="h-px bg-white/10 w-full"></div><div class="h-px bg-white/10 w-full"></div><div class="h-px bg-white/10 w-full"></div>
+</div>
+<div class="absolute inset-0 flex justify-between">
+<div class="w-px bg-white/10 h-full"></div><div class="w-px bg-white/10 h-full"></div><div class="w-px bg-white/10 h-full"></div><div class="w-px bg-white/10 h-full"></div><div class="w-px bg-white/10 h-full"></div>
+</div>
+<!-- Operating Point -->
+<div class="w-4 h-4 bg-white rounded-full absolute shadow-[0_0_20px_rgba(255,255,255,0.8)] z-10" style="top: 40%; left: 60%;"></div>
+<!-- Current Point Indicator Line -->
+<div class="absolute border-l border-dashed border-white/50 h-32" style="top: 40%; left: 60%; transform: rotateX(-45deg);"></div>
+</div>
+</div>
+<!-- Axis Labels -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-4">
+<span class="text-[10px] font-mono text-gray-500">29°C</span>
+<div class="h-px w-32 bg-white/10"></div>
+<span class="text-[10px] font-mono text-white">TEMP (X)</span>
+<div class="h-px w-32 bg-white/10"></div>
+<span class="text-[10px] font-mono text-gray-500">80°C</span>
+</div>
+<div class="absolute left-4 top-1/2 -translate-y-1/2 -rotate-90 flex items-center gap-4">
+<span class="text-[10px] font-mono text-gray-500">0.02</span>
+<div class="h-px w-32 bg-white/10"></div>
+<span class="text-[10px] font-mono text-white">BRINE (Y)</span>
+<div class="h-px w-32 bg-white/10"></div>
+<span class="text-[10px] font-mono text-gray-500">0.10</span>
+</div>
+</div>
+</div>
+<!-- Legend / Status Bar -->
+<div class="mt-4 flex justify-between items-center bg-surface-container-high p-3">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-mono text-gray-400">MODEL KERNEL:</span>
+<span class="text-[10px] font-mono text-blue-400">RBF-SVR (v2.1)</span>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-blue-500"></div>
+<span class="text-[10px] font-mono">LOW IFT</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-red-500"></div>
+<span class="text-[10px] font-mono">HIGH IFT</span>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT PANEL: MODEL COMPARISON & SHAP -->
+<section class="col-span-3 surface-tone-1 flex flex-col overflow-hidden">
+<!-- Comparison -->
+<div class="p-8 border-b border-white/5">
+<h2 class="text-xs font-mono text-gray-400 mb-6 tracking-widest">MODEL CONVERGENCE</h2>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-1 h-8 bg-blue-500"></div>
+<div>
+<p class="text-[10px] font-mono text-gray-500">SVR (Primary)</p>
+<p class="text-sm font-mono font-bold text-white">4.24</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-mono text-gray-500">Δ REL</p>
+<p class="text-xs font-mono text-blue-400">BASELINE</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-1 h-8 bg-gray-600"></div>
+<div>
+<p class="text-[10px] font-mono text-gray-500">RSM Reference</p>
+<p class="text-sm font-mono font-bold text-gray-400">4.18</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-mono text-gray-500">DIFF</p>
+<p class="text-xs font-mono text-error">-1.41%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- SHAP Waterfall -->
+<div class="flex-1 p-8 flex flex-col min-h-0">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xs font-mono text-gray-400 tracking-widest">SHAP FEATURE IMPACT</h2>
+<span class="text-[10px] font-mono text-gray-500">E[f(X)] = 8.47</span>
+</div>
+<div class="flex-1 space-y-4 overflow-y-auto no-scrollbar pr-1">
+<!-- SHAP Base -->
+<div class="flex flex-col">
+<div class="flex justify-between text-[10px] font-mono text-gray-500 mb-1">
+<span>BASE VALUE</span>
+<span>8.47</span>
+</div>
+<div class="h-1 bg-surface-container-high w-full"></div>
+</div>
+<!-- SHAP pH -->
+<div class="flex flex-col">
+<div class="flex justify-between text-[10px] font-mono mb-1">
+<span class="text-white">pH Level</span>
+<span class="text-red-400">-3.21</span>
+</div>
+<div class="relative h-6 flex items-center">
+<div class="absolute left-0 right-0 h-px bg-white/5"></div>
+<div class="absolute right-0 h-4 bg-red-500/30 border-r-2 border-red-500" style="width: 35%;"></div>
+</div>
+</div>
+<!-- SHAP API -->
+<div class="flex flex-col">
+<div class="flex justify-between text-[10px] font-mono mb-1">
+<span class="text-white">API Gravity</span>
+<span class="text-red-400">-1.58</span>
+</div>
+<div class="relative h-6 flex items-center">
+<div class="absolute left-0 right-0 h-px bg-white/5"></div>
+<div class="absolute right-[35%] h-4 bg-red-500/20 border-r-2 border-red-400" style="width: 15%;"></div>
+</div>
+</div>
+<!-- SHAP Visc -->
+<div class="flex flex-col">
+<div class="flex justify-between text-[10px] font-mono mb-1">
+<span class="text-white">Viscosity</span>
+<span class="text-blue-400">+0.42</span>
+</div>
+<div class="relative h-6 flex items-center">
+<div class="absolute left-0 right-0 h-px bg-white/5"></div>
+<div class="absolute left-[50%] h-4 bg-blue-500/20 border-l-2 border-blue-400" style="width: 5%;"></div>
+</div>
+</div>
+<!-- SHAP Salinity -->
+<div class="flex flex-col">
+<div class="flex justify-between text-[10px] font-mono mb-1">
+<span class="text-white">Salinity</span>
+<span class="text-blue-400">+0.14</span>
+</div>
+<div class="relative h-6 flex items-center">
+<div class="absolute left-0 right-0 h-px bg-white/5"></div>
+<div class="absolute left-[55%] h-4 bg-blue-500/10 border-l-2 border-blue-300" style="width: 2%;"></div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-6 flex justify-between items-end border-t border-white/5">
+<div class="font-mono">
+<p class="text-[10px] text-gray-500">FINAL f(X)</p>
+<p class="text-xl font-bold text-white">4.24</p>
+</div>
+<span class="material-symbols-outlined text-blue-500 text-3xl">info</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer / Status Bar -->
+<footer class="h-8 surface-tone-1 border-t border-white/10 flex items-center px-8 justify-between shrink-0">
+<div class="flex gap-6">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+<span class="text-[10px] font-mono text-gray-400">ENGINE: NOMINAL</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-mono text-gray-400">LATENCY:</span>
+<span class="text-[10px] font-mono text-white">12ms</span>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="text-[10px] font-mono text-gray-500">UPTIME: 428:12:04</span>
+<span class="text-[10px] font-mono text-gray-500">CRC: 0xFD91A</span>
+</div>
+</footer>
+</main>
+</body></html>

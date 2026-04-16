@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PETRA - Separation Forecast</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#dfe2ef",
+                        "surface-bright": "#353943",
+                        "surface-container-lowest": "#0a0e17",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#005ac2",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "secondary-fixed-dim": "#4cd6fb",
+                        "background": "#0f131c",
+                        "primary-fixed": "#d8e2ff",
+                        "on-tertiary": "#452b00",
+                        "surface-dim": "#0f131c",
+                        "surface-container": "#1c1f29",
+                        "inverse-on-surface": "#2c303a",
+                        "surface": "#0f131c",
+                        "inverse-surface": "#dfe2ef",
+                        "on-primary-container": "#00285d",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#003f4e",
+                        "on-secondary": "#003642",
+                        "surface-container-low": "#181b25",
+                        "on-secondary-fixed": "#001f27",
+                        "on-secondary-fixed-variant": "#004e5f",
+                        "on-primary": "#002e6a",
+                        "tertiary-container": "#c68200",
+                        "tertiary": "#ffb955",
+                        "on-tertiary-container": "#3c2500",
+                        "surface-tint": "#adc6ff",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-container-highest": "#31353f",
+                        "outline": "#8c909f",
+                        "secondary-fixed": "#b3ebff",
+                        "surface-container-high": "#262a34",
+                        "on-tertiary-fixed": "#291800"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0e17; color: #dfe2ef; margin: 0; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Custom scrollbar for data tables */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #0a0e17; }
+        ::-webkit-scrollbar-thumb { background: #31353f; }
+        
+        /* Glass effect */
+        .glass-panel {
+            background: rgba(28, 31, 41, 0.7);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Oil Gradient */
+        .crude-gradient {
+            background: linear-gradient(to bottom, #2C1810, #8B6914);
+        }
+        /* Mixed Phase Jitter Simulation (Static) */
+        .mixed-phase {
+            background: repeating-linear-gradient(45deg, #c68200 0%, #c68200 10%, #8B6914 10%, #8B6914 20%);
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen bg-surface-container-lowest overflow-hidden">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col border-r border-white/5 bg-[#0A0E17] w-64 z-50">
+<div class="px-6 py-8">
+<div class="text-lg font-black text-white font-headline tracking-tighter">PETRA v1.0</div>
+<div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest mt-1">Synthetic Observer</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 text-gray-500 hover:bg-white/5 hover:text-white cursor-pointer transition-all group">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="text-xs font-mono">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-gray-500 hover:bg-white/5 hover:text-white cursor-pointer transition-all group">
+<span class="material-symbols-outlined text-[20px]">sensors</span>
+<span class="text-xs font-mono">Live Sensors</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-gray-500 hover:bg-white/5 hover:text-white cursor-pointer transition-all group">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="text-xs font-mono">Historical Data</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-gray-500 hover:bg-white/5 hover:text-white cursor-pointer transition-all group">
+<span class="material-symbols-outlined text-[20px]">settings_input_component</span>
+<span class="text-xs font-mono">Model Config</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-gray-500 hover:bg-white/5 hover:text-white cursor-pointer transition-all group">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+<span class="text-xs font-mono">System Health</span>
+</div>
+</nav>
+<div class="px-4 py-4 mb-8">
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-mono text-xs font-bold hover:brightness-110 transition-all">
+                New Analysis
+            </button>
+</div>
+<div class="px-4 py-6 border-t border-white/5 space-y-4">
+<div class="flex items-center gap-3 px-3 text-gray-500 hover:text-white cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span class="text-xs font-mono">Support</span>
+</div>
+<div class="flex items-center gap-3 px-3 text-gray-500 hover:text-white cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span class="text-xs font-mono">Logs</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 py-4 bg-[#111827] border-b border-white/10 z-40">
+<div class="flex items-center gap-12">
+<div class="text-xl font-bold tracking-tighter text-white font-headline">PETRA</div>
+<nav class="flex items-center gap-8">
+<a class="text-sm font-medium text-gray-400 hover:text-white transition-colors font-body" href="#">Crude Characterization</a>
+<a class="text-sm font-medium text-gray-400 hover:text-white transition-colors font-body" href="#">IFT Prediction</a>
+<a class="text-sm font-medium text-gray-400 hover:text-white transition-colors font-body" href="#">Emulsion Analysis</a>
+<a class="text-sm font-medium text-white border-b-2 border-blue-500 pb-1 font-body" href="#">Separation Forecast</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-gray-400">
+<span class="material-symbols-outlined cursor-pointer hover:text-white">settings</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-white">notifications</span>
+</div>
+<div class="w-8 h-8 bg-surface-container-high border border-white/10 flex items-center justify-center overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="Portrait of a serious senior scientist in professional attire with sharp lighting and clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDt8mPZkBaX5XOSs4JiRX6qP9qIOu74SspcxbnH-p3vvzU_Tsg8Dx1LOOa5H3gwPhvMrv13Z_GDgT_HkgZgQCKKgyE2bB8258FgPrs8UHvRvkevfpOUAkKIh6GGi_JTYflBKuf2qzogHpZJvxjbr2amiYFxZ9Pi7RAQ8AVVdqk8Kf1S6B2pktfs6eYoheToHBpEbIuNzzamZ7qdTlaS5XO8xWF8yVTg0eeZKcGZTkg4ot6wNiY8Vg6wrH6edmbAiDd5QysDHF64Ijh"/>
+</div>
+</div>
+</header>
+<!-- Dynamic Content Grid -->
+<div class="flex-1 p-8 grid grid-cols-12 gap-6 overflow-y-auto">
+<!-- Left: SEPARATION PARAMETERS -->
+<section class="col-span-3 space-y-6">
+<div class="bg-surface-container-low p-6 border-l-4 border-primary">
+<h2 class="text-xs font-mono text-primary font-bold uppercase tracking-widest mb-6">SEPARATION PARAMETERS</h2>
+<div class="space-y-6">
+<!-- Mode Toggle -->
+<div class="space-y-3">
+<label class="text-[10px] font-mono text-gray-500 uppercase tracking-wider">Methodology</label>
+<div class="flex gap-2">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="hidden peer" name="method" type="radio"/>
+<div class="bg-surface-container-lowest p-3 border border-transparent peer-checked:border-primary text-center transition-all">
+<span class="text-xs font-mono text-gray-400 peer-checked:text-primary">Centrifuge</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="method" type="radio"/>
+<div class="bg-surface-container-lowest p-3 border border-transparent peer-checked:border-primary text-center transition-all">
+<span class="text-xs font-mono text-gray-400 peer-checked:text-primary">Gravity</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Numeric Inputs -->
+<div class="space-y-4">
+<div class="group">
+<label class="text-[10px] font-mono text-gray-500 uppercase tracking-wider block mb-1">Rotational Speed (RPM)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant py-3 px-0 font-mono text-on-surface focus:ring-0 focus:border-primary transition-all" type="text" value="4000"/>
+<span class="absolute right-0 bottom-3 text-[10px] font-mono text-gray-600">± 0.5%</span>
+</div>
+</div>
+<div class="group">
+<label class="text-[10px] font-mono text-gray-500 uppercase tracking-wider block mb-1">Water in Emulsion (%)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant py-3 px-0 font-mono text-on-surface focus:ring-0 focus:border-primary transition-all" type="text" value="28.57"/>
+<span class="absolute right-0 bottom-3 text-[10px] font-mono text-gray-600">% VOL</span>
+</div>
+</div>
+<div class="group">
+<label class="text-[10px] font-mono text-gray-500 uppercase tracking-wider block mb-1">Total Volume (mL)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant py-3 px-0 font-mono text-on-surface focus:ring-0 focus:border-primary transition-all" type="text" value="140"/>
+<span class="absolute right-0 bottom-3 text-[10px] font-mono text-gray-600">mL</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Predicted Results Box -->
+<div class="bg-surface-container-high p-6 border-t-4 border-tertiary shadow-xl">
+<h2 class="text-xs font-mono text-tertiary font-bold uppercase tracking-widest mb-4">PREDICTED PERFORMANCE</h2>
+<div class="space-y-4">
+<div>
+<div class="text-[10px] font-mono text-gray-400">Total Separated</div>
+<div class="text-4xl font-mono text-on-surface font-bold">77.0 <span class="text-lg opacity-50">%</span></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<div class="text-[10px] font-mono text-gray-400">Est. BS&amp;W</div>
+<div class="text-xl font-mono text-on-surface">6.6 %</div>
+</div>
+<div>
+<div class="text-[10px] font-mono text-gray-400">Confidence</div>
+<div class="text-xs font-mono text-tertiary flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                    HIGH
+                                </div>
+</div>
+</div>
+<button class="w-full py-4 bg-tertiary-container text-on-tertiary-container font-headline font-bold text-sm tracking-tighter hover:brightness-110 active:opacity-80 transition-all mt-4">
+                            [ RUN SEPARATION ]
+                        </button>
+</div>
+</div>
+</section>
+<!-- Center: SEPARATION PERFORMANCE CURVES -->
+<section class="col-span-6 flex flex-col">
+<div class="bg-surface-container p-6 flex-1 flex flex-col border border-white/5 relative overflow-hidden">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-xs font-mono text-on-surface font-bold uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">show_chart</span>
+                            SEPARATION PERFORMANCE CURVES
+                        </h2>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-[2px] bg-secondary"></div>
+<span class="text-[10px] font-mono text-gray-500">28.5% H2O</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-[2px] bg-tertiary opacity-40"></div>
+<span class="text-[10px] font-mono text-gray-500">20.0% H2O</span>
+</div>
+</div>
+</div>
+<!-- Chart Mockup -->
+<div class="flex-1 flex relative">
+<!-- Y Axis -->
+<div class="w-12 h-full flex flex-col justify-between items-end pr-4 py-4 border-r border-white/10">
+<span class="text-[10px] font-mono text-gray-600">100</span>
+<span class="text-[10px] font-mono text-gray-600">75</span>
+<span class="text-[10px] font-mono text-gray-600">50</span>
+<span class="text-[10px] font-mono text-gray-600">25</span>
+<span class="text-[10px] font-mono text-gray-600">0</span>
+</div>
+<div class="flex-1 relative p-4 group">
+<!-- Background Grid -->
+<div class="absolute inset-0 flex flex-col justify-between py-4 pointer-events-none opacity-20">
+<div class="border-b border-gray-600 h-0"></div>
+<div class="border-b border-gray-600 h-0"></div>
+<div class="border-b border-gray-600 h-0"></div>
+<div class="border-b border-gray-600 h-0"></div>
+</div>
+<!-- SVG Chart Path (Main) -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Ghost Curve -->
+<path d="M0,90 Q30,85 50,60 T100,20" fill="none" opacity="0.4" stroke="#ffb955" stroke-dasharray="2" stroke-width="0.5"></path>
+<!-- Active Curve -->
+<path d="M0,95 Q25,90 40,70 T100,10" fill="none" stroke="#4cd6fb" stroke-width="1.5"></path>
+<!-- Points -->
+<circle cx="40" cy="70" fill="#4cd6fb" r="1.5"></circle>
+<text fill="#4cd6fb" font-family="JetBrains Mono" font-size="3" x="42" y="68">4000 RPM / 77%</text>
+</svg>
+<!-- Scanline Animation effect (CSS Only) -->
+<div class="absolute top-0 bottom-0 left-[40%] w-[1px] bg-secondary/30 shadow-[0_0_10px_#4cd6fb]"></div>
+</div>
+<!-- X Axis Labels -->
+<div class="absolute bottom-[-24px] left-12 right-0 flex justify-between px-4">
+<span class="text-[10px] font-mono text-gray-600">0</span>
+<span class="text-[10px] font-mono text-gray-600">2000</span>
+<span class="text-[10px] font-mono text-gray-600">4000</span>
+<span class="text-[10px] font-mono text-gray-600">6000</span>
+<span class="text-[10px] font-mono text-gray-600">8000</span>
+</div>
+</div>
+<div class="mt-12 text-center">
+<span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">Rotational Velocity (RPM)</span>
+</div>
+</div>
+<!-- Micro Sparkline Info -->
+<div class="mt-6 grid grid-cols-3 gap-4">
+<div class="bg-surface-container-low p-4">
+<div class="text-[10px] font-mono text-gray-500">PEAK EFFICIENCY</div>
+<div class="text-lg font-mono text-on-surface">5,420 RPM</div>
+</div>
+<div class="bg-surface-container-low p-4">
+<div class="text-[10px] font-mono text-gray-500">EMULSION STABILITY</div>
+<div class="text-lg font-mono text-on-surface">MEDIUM-LOW</div>
+</div>
+<div class="bg-surface-container-low p-4">
+<div class="text-[10px] font-mono text-gray-500">DEWATERING TIME</div>
+<div class="text-lg font-mono text-on-surface">12.4 min</div>
+</div>
+</div>
+</section>
+<!-- Right: BS&W FORECAST Cylinder -->
+<section class="col-span-3 flex flex-col items-center">
+<div class="w-full bg-surface-container-lowest p-6 border border-white/5 flex flex-col items-center h-full">
+<h2 class="text-xs font-mono text-on-surface font-bold uppercase tracking-widest mb-8 text-center">BS&amp;W PHASE FORECAST</h2>
+<!-- Cylinder Container -->
+<div class="relative w-32 h-[450px] bg-surface-container-high border-x-4 border-b-4 border-outline-variant group">
+<!-- Top Cap (3D effect) -->
+<div class="absolute -top-4 left-[-4px] right-[-4px] h-8 bg-surface-container border-4 border-outline-variant rounded-[100%] z-20"></div>
+<!-- Oil Phase -->
+<div class="absolute top-0 w-full h-[60%] crude-gradient z-10">
+<div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Mixed/Interface Zone -->
+<div class="absolute top-[60%] w-full h-[15%] mixed-phase z-10"></div>
+<!-- Water Phase -->
+<div class="absolute bottom-0 w-full h-[25%] bg-blue-500/80 z-10 shadow-[inset_0_0_20px_rgba(0,0,0,0.5)]"></div>
+<!-- Markings (Left Side) -->
+<div class="absolute left-[-2.5rem] top-0 h-full flex flex-col justify-between py-2 items-end">
+<span class="text-[9px] font-mono text-gray-500">140 mL</span>
+<span class="text-[9px] font-mono text-gray-500">100 mL</span>
+<span class="text-[9px] font-mono text-gray-500">75 mL</span>
+<span class="text-[9px] font-mono text-gray-500">50 mL</span>
+<span class="text-[9px] font-mono text-gray-500">25 mL</span>
+<span class="text-[9px] font-mono text-gray-500">0 mL</span>
+</div>
+<!-- Measurement Lines -->
+<div class="absolute inset-0 pointer-events-none z-30">
+<div class="absolute w-full h-full flex flex-col justify-between">
+<div class="border-t border-white/20 w-4"></div>
+<div class="border-t border-white/20 w-2"></div>
+<div class="border-t border-white/20 w-4"></div>
+<div class="border-t border-white/20 w-2"></div>
+<div class="border-t border-white/20 w-4"></div>
+<div class="border-t border-white/20 w-2"></div>
+<div class="border-t border-white/20 w-4"></div>
+<div class="border-t border-white/20 w-2"></div>
+<div class="border-t border-white/20 w-4"></div>
+<div class="border-t border-white/20 w-2"></div>
+</div>
+</div>
+<!-- Dynamic Tooltip -->
+<div class="absolute top-[35%] -right-32 bg-surface-container-highest p-3 border-l-4 border-tertiary z-40 hidden group-hover:block">
+<div class="text-[9px] font-mono text-gray-400">INTERFACE AT</div>
+<div class="text-xs font-mono font-bold text-on-surface">92.4 mL</div>
+</div>
+</div>
+<div class="mt-8 space-y-4 w-full">
+<div class="flex justify-between items-center text-xs font-mono">
+<span class="text-gray-500">OIL VOLUME:</span>
+<span class="text-on-surface">100.8 mL</span>
+</div>
+<div class="flex justify-between items-center text-xs font-mono">
+<span class="text-gray-500">MIXED LAYER:</span>
+<span class="text-tertiary">4.2 mL</span>
+</div>
+<div class="flex justify-between items-center text-xs font-mono">
+<span class="text-gray-500">WATER CUT:</span>
+<span class="text-blue-400">35.0 mL</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- System Footer Stats -->
+<footer class="h-10 border-t border-white/5 bg-[#0A0E17] flex items-center justify-between px-8 text-[9px] font-mono text-gray-600">
+<div class="flex gap-6">
+<span>SYSTEM: PETRA CORE ALPHA</span>
+<span>GPU: 84% LOAD</span>
+<span>LATENCY: 12ms</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+<span>STABLE STREAM CONNECTED</span>
+</div>
+</footer>
+</main>
+</body></html>
